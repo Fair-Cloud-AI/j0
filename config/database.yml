@@ -1,0 +1,21 @@
+<% require "etc" %>
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV["POSTGRES_HOST"] %>
+  port: <%= ENV["POSTGRES_PORT"] %>
+  database: <%= ENV["POSTGRES_DB"] %>
+  username: <%= ENV["POSTGRES_USER"] %>
+  password: <%= ENV["POSTGRES_PASSWORD"] %>
+  pool: <%= [1, Integer(ENV["DB_POOL"].presence || ENV["RAILS_MAX_THREADS"].presence || Etc.nprocessors)].max %>
+  checkout_timeout: 5
+  prepared_statements: true
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default
